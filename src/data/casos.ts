@@ -1381,6 +1381,118 @@ export const casos: ClinicalCase[] = [
     consentNote:
       "Caso publicado con el consentimiento informado y expreso de la paciente para el uso médico y publicitario de estas imágenes. Las fotografías fueron recortadas para no mostrar los ojos, sin alterar el resto de la imagen. Los resultados pueden variar en cada paciente y no sustituyen una consulta médica.",
     ctaLabel: "Agenda tu valoración"
+  },
+  {
+    slug: "hemangioma-infantil-en-el-antebrazo-evolucion",
+    title: "Hemangioma infantil en el antebrazo: evolución con evaluación y tratamiento adecuados",
+    cardTitle: "Hemangioma infantil en el antebrazo",
+    cardExcerpt: "Evolución entre septiembre y diciembre",
+    subtitle: "Bebé",
+    excerpt:
+      "Bebé con un hemangioma infantil en el antebrazo derecho. Evolución entre septiembre y diciembre, con una evaluación y un tratamiento dermatológico pediátrico adecuados.",
+    seoTitle: "Hemangioma Infantil en el Antebrazo: Caso Clínico | Dra. Karla Andrade",
+    seoDescription:
+      "Caso clínico de hemangioma infantil en el antebrazo de un bebé, con evolución tras una evaluación y tratamiento dermatológico pediátrico adecuados, por la Dra. Karla Andrade en Machala.",
+    category: "Dermatología clínica",
+    diagnosis: "Hemangioma infantil",
+    datePublished: "2026-12-11",
+    dateModified: "2026-12-11",
+    readingMin: 3,
+    relatedEspecialidad: "dermatologia-pediatrica",
+    relatedPrompt: "¿Tu bebé tiene una mancha o bulto que apareció en los primeros meses de vida?",
+    lead:
+      "Un bebé presentaba un hemangioma infantil en el antebrazo derecho. Con una evaluación y un tratamiento dermatológico pediátrico adecuados, este es el cambio observado entre el 16 de septiembre y el 9 de diciembre.",
+    sections: [
+      {
+        h: "El caso",
+        p: [
+          "Bebé con un hemangioma infantil en el antebrazo derecho: una lesión vascular, de color rojo-violáceo y en relieve, que afecta varios segmentos de la zona. Los hemangiomas infantiles son los tumores benignos más frecuentes en bebés."
+        ]
+      },
+      {
+        h: "16 de septiembre",
+        img: {
+          src: "/casos/hemangioma-antebrazo-antes.jpg",
+          alt: "Hemangioma infantil en el antebrazo derecho de un bebé, 16 de septiembre",
+          caption: "16 de septiembre."
+        }
+      },
+      {
+        h: "9 de diciembre",
+        img: {
+          src: "/casos/hemangioma-antebrazo-despues.jpg",
+          alt: "Evolución del hemangioma infantil en el antebrazo, 9 de diciembre, tras evaluación y tratamiento dermatológico pediátrico",
+          caption: "9 de diciembre. Los resultados pueden variar en cada paciente."
+        }
+      },
+      {
+        h: "La evolución",
+        p: [
+          "Con una evaluación oportuna y un tratamiento dermatológico pediátrico adecuado, el hemangioma muestra cambios en su aspecto entre ambas fechas. El tratamiento continúa, y se mantendrá hasta lograr su resolución total. Los hemangiomas infantiles siguen un curso propio, y el seguimiento médico permite ajustar el manejo según cómo evoluciona cada caso."
+        ]
+      }
+    ],
+    keyMessages: [
+      "Los hemangiomas infantiles son los tumores benignos más frecuentes en bebés.",
+      "Pueden afectar distintas zonas del cuerpo, incluidos los brazos, y también requieren evaluación dermatológica.",
+      "El tratamiento se sostiene en el tiempo hasta lograr la resolución total del hemangioma.",
+      "La dermatología pediátrica también forma parte de la consulta: no solo se atienden adultos."
+    ],
+    consentNote:
+      "Caso publicado con el consentimiento informado de los padres o representante legal del bebé, para el uso médico y publicitario de estas imágenes. Los resultados pueden variar en cada paciente y no sustituyen una consulta médica.",
+    cta: {
+      title: "¿Tu bebé tiene una mancha o bulto que apareció en los primeros meses de vida?",
+      text: "Una evaluación dermatológica pediátrica oportuna permite confirmar el diagnóstico y decidir si necesita tratamiento.",
+      buttonLabel: "Agendar evaluación pediátrica"
+    }
+  },
+  {
+    slug: "relleno-de-labios-con-acido-hialuronico-vista-de-perfil",
+    title: "Relleno de labios con ácido hialurónico, vista de perfil",
+    cardTitle: "Relleno de labios, vista de perfil",
+    cardExcerpt: "Resultado natural",
+    excerpt:
+      "Paciente que deseaba un relleno de labios natural, tratada con ácido hialurónico. Resultado visto de perfil.",
+    seoTitle: "Relleno de Labios con Ácido Hialurónico | Caso Clínico en Machala",
+    seoDescription:
+      "Caso clínico de relleno de labios con ácido hialurónico, con un resultado natural visto de perfil, por la Dra. Karla Andrade en Machala.",
+    category: "Medicina estética",
+    diagnosis: "Deseo de relleno labial",
+    datePublished: "2026-12-12",
+    dateModified: "2026-12-12",
+    readingMin: 3,
+    relatedEspecialidad: "medicina-estetica",
+    relatedPrompt: "¿Te interesa un tratamiento estético con criterio médico?",
+    lead:
+      "Paciente que consultó porque deseaba un relleno de labios, buscando un resultado natural y proporcionado a sus rasgos. Se trató con ácido hialurónico.",
+    sections: [
+      {
+        h: "Vista de perfil",
+        compare: {
+          antesSrc: "/casos/relleno-labios2-perfil-antes.jpg",
+          antesAlt: "Labios antes del relleno con ácido hialurónico, vista de perfil",
+          antesW: 800,
+          antesH: 403,
+          despuesSrc: "/casos/relleno-labios2-perfil-despues.jpg",
+          despuesAlt: "Labios después del relleno con ácido hialurónico, vista de perfil, resultado natural",
+          despuesW: 800,
+          despuesH: 407,
+          despuesLabel: "Después"
+        }
+      },
+      {
+        h: "El tratamiento",
+        p: [
+          "Se realizó un tratamiento de relleno labial con ácido hialurónico, respetando la proporción natural del rostro para lograr un resultado armónico."
+        ]
+      }
+    ],
+    keyMessages: [
+      "Un buen relleno de labios no busca cambiar tus rasgos, sino realzarlos de forma natural y proporcionada."
+    ],
+    consentNote:
+      "Caso publicado con el consentimiento informado y expreso de la paciente para el uso médico y publicitario de estas imágenes. Las fotografías fueron recortadas para no mostrar los ojos, sin alterar el resto de la imagen. Los resultados pueden variar en cada paciente y no sustituyen una consulta médica.",
+    ctaLabel: "Agenda tu valoración"
   }
 ];
 
