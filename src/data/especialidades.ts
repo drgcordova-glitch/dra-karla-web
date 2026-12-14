@@ -72,7 +72,8 @@ export const especialidades: Especialidad[] = [
         q: "¿Qué llevo a la primera consulta?",
         a: "Una lista de los productos y medicamentos que usas, estudios previos si los tienes, y tus dudas anotadas. Si es por manchas o lunares, evita maquillaje en la zona el día de la cita."
       }
-    ]
+    ],
+    relatedCasos: ["cicatriz-queloide-por-picadura-de-insecto"]
   },
   {
     slug: "dermatologia-pediatrica",

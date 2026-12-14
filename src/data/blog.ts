@@ -1085,7 +1085,8 @@ export const articles: Article[] = [
       "prp-capilar-tratamiento-cientifico-o-moda",
       "dutasterida-y-finasterida-son-seguras",
       "tengo-entradas-puedo-recuperar-cabello-sin-trasplante",
-      "que-tratamiento-capilar-necesito-segun-mi-alopecia"
+      "que-tratamiento-capilar-necesito-segun-mi-alopecia",
+      "alopecia-areata-que-es-y-tratamientos"
     ],
     references: [
       { label: "Kanti V, et al. Evidence-based (S3) guideline for the treatment of androgenetic alopecia in women and in men. J Eur Acad Dermatol Venereol. 2018. PMID 29178529.", url: "https://pubmed.ncbi.nlm.nih.gov/29178529/" },
@@ -1826,7 +1827,8 @@ export const articles: Article[] = [
       "champus-anticaida-funcionan",
       "aceite-de-romero-para-el-cabello",
       "tengo-entradas-puedo-recuperar-cabello-sin-trasplante",
-      "dutasterida-y-finasterida-son-seguras"
+      "dutasterida-y-finasterida-son-seguras",
+      "alopecia-areata-que-es-y-tratamientos"
     ],
     references: [
       { label: "Asghar F, et al. Telogen effluvium: a review of the literature. Cureus. 2020. PMID 32607303.", url: "https://pubmed.ncbi.nlm.nih.gov/32607303/" },
@@ -3505,7 +3507,7 @@ export const articles: Article[] = [
         a: "Sí, la radiación UV artificial de las camas de bronceado es un factor de riesgo reconocido para el cáncer de piel, de forma similar a la exposición solar."
       }
     ],
-    relatedArticles: ["cuando-debo-evaluarme-los-lunares", "proteccion-solar-que-realmente-funciona", "tipos-de-cancer-de-piel-melanoma-basocelular-espinocelular"],
+    relatedArticles: ["cuando-debo-evaluarme-los-lunares", "proteccion-solar-que-realmente-funciona", "tipos-de-cancer-de-piel-melanoma-basocelular-espinocelular", "queratosis-actinicas-que-son"],
     references: [
       { label: "Risk factors for skin cancer: a review. 2024.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10931186/" }
     ]
@@ -3589,7 +3591,7 @@ export const articles: Article[] = [
         a: "Puede quedar una marca pequeña, que generalmente se difumina con el tiempo. El tamaño y la visibilidad dependen del tipo de biopsia y la zona tratada."
       }
     ],
-    relatedArticles: ["tipos-de-cancer-de-piel-melanoma-basocelular-espinocelular", "dermatoscopia-que-es-y-por-que-importa", "cuando-debo-evaluarme-los-lunares"],
+    relatedArticles: ["tipos-de-cancer-de-piel-melanoma-basocelular-espinocelular", "dermatoscopia-que-es-y-por-que-importa", "cuando-debo-evaluarme-los-lunares", "queratosis-actinicas-que-son"],
     references: [
       { label: "Shave and punch biopsy for skin lesions. Am Fam Physician. 2011.", url: "https://www.aafp.org/pubs/afp/issues/2011/1101/p995.html" },
       { label: "Mohs micrographic surgery — what the gold standard in dermatologic surgery offers us: a literature review.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5087221" }
@@ -3773,7 +3775,7 @@ export const articles: Article[] = [
         a: "No. Tanto el alivio del bruxismo como el afinamiento del rostro se revierten gradualmente con el tiempo, por lo que suele requerir sesiones de mantenimiento."
       }
     ],
-    relatedArticles: ["ipl-luz-pulsada-intensa-que-es", "plasma-pen-que-es-que-puede-hacer"],
+    relatedArticles: ["ipl-luz-pulsada-intensa-que-es", "plasma-pen-que-es-que-puede-hacer", "aparatologia-cuando-usarla-y-para-que-sirve"],
     references: [
       { label: "The role of botulinum toxin for masseter muscle hypertrophy: a comprehensive review.", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11860558/" },
       { label: "Adverse effects of treating bruxism and masseter muscle hypertrophy with botulinum toxin injection — a literature review. Quality in Sport. 2024.", url: "https://doaj.org/article/8d9dcbb74a15443b9ee8f77fd6ee6cf5" }
@@ -3865,7 +3867,7 @@ export const articles: Article[] = [
         a: "Amerita siempre una evaluación médica cuidadosa. Existen explicaciones no relacionadas con abuso, pero un profesional debe evaluar cada caso de forma individual."
       }
     ],
-    relatedArticles: ["tipos-de-nevos-lunares-seguimiento-especial", "dermatoscopia-que-es-y-por-que-importa"],
+    relatedArticles: ["tipos-de-nevos-lunares-seguimiento-especial", "dermatoscopia-que-es-y-por-que-importa", "existe-una-vacuna-para-las-verrugas"],
     references: [
       { label: "Gerlero P, Hernández-Martín A. Treatment of warts in children: an update. Actas Dermosifiliogr. 2016.", url: "https://actasdermo.org/es-download-pdf-S1578219016301329" },
       { label: "Kwok CS, et al. Topical treatments for cutaneous warts. Cochrane Database Syst Rev. 2012. PMID 22972052.", url: "https://pubmed.ncbi.nlm.nih.gov/22972052/" }
@@ -4289,7 +4291,7 @@ export const articles: Article[] = [
         a: "Suele deberse a que el calzado o las superficies que usas siguen siendo fuente de reinfección, o a que el tratamiento no se completó por el tiempo necesario la vez anterior."
       }
     ],
-    relatedArticles: ["hongos-en-las-unas-onicomicosis"],
+    relatedArticles: ["hongos-en-las-unas-onicomicosis", "onicomicosis-en-las-unas-de-las-manos"],
     references: [
       { label: "Tinea corporis: an updated review. Drugs Context. 2020. PMID 32742295.", url: "https://pubmed.ncbi.nlm.nih.gov/32742295/" },
       { label: "A comprehensive review of tinea corporis, cruris and pedis. Indian Dermatol Online J. 2016.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4804599" }
@@ -4362,7 +4364,7 @@ export const articles: Article[] = [
         a: "Es mejor evitarlo o consultarlo con tu médico, porque puede dificultar la penetración de algunos tratamientos tópicos antifúngicos."
       }
     ],
-    relatedArticles: ["hongos-en-la-piel-tina-pie-de-atleta"],
+    relatedArticles: ["hongos-en-la-piel-tina-pie-de-atleta", "onicomicosis-en-las-unas-de-las-manos"],
     references: [
       { label: "Onychomycosis: diagnosis and definitive treatment. J Am Acad Dermatol. 2018. PMID 29959962.", url: "https://pubmed.ncbi.nlm.nih.gov/29959962/" }
     ]
@@ -4446,7 +4448,7 @@ export const articles: Article[] = [
         a: "Si hay hinchazón de labios, lengua o garganta, dificultad para respirar, o sensación de desmayo. Esos síntomas requieren atención inmediata."
       }
     ],
-    relatedArticles: [],
+    relatedArticles: ["foliculitis-que-es-causas-comunes", "pitiriasis-rosada-manchas-que-aparecen-de-repente"],
     references: [
       { label: "Mustafa SS, Sánchez-Borges M. Chronic urticaria: comparisons of US, European, and Asian guidelines. Curr Allergy Asthma Rep. 2018. PMID 29796863.", url: "https://pubmed.ncbi.nlm.nih.gov/29796863/" }
     ]
@@ -4526,7 +4528,7 @@ export const articles: Article[] = [
         a: "Depende de la gravedad y evolución de tu caso. Muchos pacientes logran largos períodos de control, con ajustes del tratamiento según cómo evoluciona la enfermedad."
       }
     ],
-    relatedArticles: [],
+    relatedArticles: ["hiperqueratosis-en-las-manos-causas", "eccema-dishidrotico-ampollas-en-las-manos"],
     references: [
       { label: "Menter A, et al. Joint AAD-NPF guidelines of care for the management and treatment of psoriasis with biologics. J Am Acad Dermatol. 2019. PMID 30772098.", url: "https://pubmed.ncbi.nlm.nih.gov/30772098/" },
       { label: "Elmets CA, et al. Joint AAD-NPF guidelines of care for the management and treatment of psoriasis with topical therapy. J Am Acad Dermatol. 2020. PMID 32738429.", url: "https://pubmed.ncbi.nlm.nih.gov/32738429/" }
@@ -4688,7 +4690,7 @@ export const articles: Article[] = [
         a: "Mantener la piel seca, usar ropa transpirable y, en personas muy propensas, usar ocasionalmente un champú antifúngico como medida preventiva, bajo indicación médica, puede ayudar a espaciar las recurrencias."
       }
     ],
-    relatedArticles: ["vitiligo-que-es-y-tratamientos"],
+    relatedArticles: ["vitiligo-que-es-y-tratamientos", "pitiriasis-rosada-manchas-que-aparecen-de-repente"],
     references: [
       { label: "Gupta AK, Foley KA. Antifungal treatment for pityriasis versicolor. J Fungi. 2015. PMID 29376896.", url: "https://pubmed.ncbi.nlm.nih.gov/29376896/" }
     ]
@@ -5002,7 +5004,7 @@ export const articles: Article[] = [
         a: "Puede extenderse a más zonas de la piel del niño mientras el sistema inmune lo controla, pero no suele representar un riesgo grave de salud en niños sanos."
       }
     ],
-    relatedArticles: ["verrugas-en-ninos-cuando-preocuparse", "varicela-en-ninos-cuidado-de-la-piel"],
+    relatedArticles: ["verrugas-en-ninos-cuando-preocuparse", "varicela-en-ninos-cuidado-de-la-piel", "existe-una-vacuna-para-las-verrugas"],
     references: [
       { label: "van der Wouden JC, et al. Interventions for cutaneous molluscum contagiosum. Cochrane Database Syst Rev. 2017. PMID 28513067.", url: "https://pubmed.ncbi.nlm.nih.gov/28513067/" },
       { label: "Leung AKC, et al. Molluscum contagiosum: an update. Recent Pat Inflamm Allergy Drug Discov. 2017. PMID 28521677.", url: "https://pubmed.ncbi.nlm.nih.gov/28521677/" }
@@ -5317,7 +5319,7 @@ export const articles: Article[] = [
         a: "Los cuidados de la piel ayudan a mantenerla en buenas condiciones, pero no hay evidencia sólida de que prevengan las estrías de forma confiable cuando el estiramiento es significativo."
       }
     ],
-    relatedArticles: ["el-acne-deja-cicatrices-se-pueden-eliminar", "laser-co2-fraccionado-que-es"],
+    relatedArticles: ["el-acne-deja-cicatrices-se-pueden-eliminar", "laser-co2-fraccionado-que-es", "aparatologia-cuando-usarla-y-para-que-sirve"],
     references: [
       { label: "A narrative review of current striae treatments. Healthcare. 2022. PMID 36554088.", url: "https://pubmed.ncbi.nlm.nih.gov/36554088/" },
       { label: "Striae distensae: a comprehensive review and evidence-based evaluation of prophylaxis and treatment. 2013. PMID 24125059.", url: "https://pubmed.ncbi.nlm.nih.gov/24125059/" }
@@ -5394,7 +5396,7 @@ export const articles: Article[] = [
         a: "El ejercicio mejora la salud general de la piel y el tono muscular, pero no modifica directamente los tabiques fibrosos que generan la apariencia característica de la celulitis."
       }
     ],
-    relatedArticles: ["estrias-tratamientos-que-funcionan"],
+    relatedArticles: ["estrias-tratamientos-que-funcionan", "aparatologia-cuando-usarla-y-para-que-sirve"],
     references: [
       { label: "Bass LS, Kaminer MS. Insights into the pathophysiology of cellulite: a review. Dermatol Surg. 2020. PMID 32976174.", url: "https://pubmed.ncbi.nlm.nih.gov/32976174/" }
     ]
@@ -5755,7 +5757,7 @@ export const articles: Article[] = [
         a: "Pueden aparecer nuevos acrocordones en otras zonas con el tiempo, ya que la tendencia a desarrollarlos no desaparece, aunque el que se retiró no vuelve a crecer en el mismo punto."
       }
     ],
-    relatedArticles: ["acantosis-nigricans-manchas-oscuras-en-el-cuello"],
+    relatedArticles: ["acantosis-nigricans-manchas-oscuras-en-el-cuello", "foliculitis-que-es-causas-comunes"],
     references: [
       { label: "Akpinar F, Dervis E. Association between acrochordons and the components of metabolic syndrome. Eur J Dermatol. 2012. PMID 22063265.", url: "https://pubmed.ncbi.nlm.nih.gov/22063265/" }
     ]
@@ -6283,7 +6285,7 @@ export const articles: Article[] = [
         a: "Sí. La psoriasis palmar puede presentarse de forma localizada en las manos, sin necesariamente tener lesiones visibles en otras zonas del cuerpo."
       }
     ],
-    relatedArticles: ["psoriasis-mitos-y-verdades", "psoriasis-que-es-y-como-se-trata"],
+    relatedArticles: ["psoriasis-mitos-y-verdades", "psoriasis-que-es-y-como-se-trata", "eccema-dishidrotico-ampollas-en-las-manos"],
     references: [
       { label: "Rallis E, Liakopoulou A. Hyperkeratotic Plaques on Hands. Am Fam Physician. 2016;93(11):945.", url: "https://www.aafp.org/pubs/afp/issues/2016/0601/p945.html" },
       { label: "DermNet. Hyperkeratotic palmar dermatitis.", url: "https://dermnetnz.org/topics/hyperkeratotic-palmar-dermatitis" }
