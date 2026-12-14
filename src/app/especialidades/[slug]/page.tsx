@@ -2,8 +2,10 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CtaSection from "@/components/CtaSection";
+import WhatsAppLink from "@/components/WhatsAppLink";
 import JsonLd from "@/components/JsonLd";
 import { especialidades, getEspecialidad } from "@/data/especialidades";
+import { getCaso } from "@/data/casos";
 import { breadcrumb, medicalWebPage, faqPage } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -32,6 +34,10 @@ export default async function EspecialidadPage({ params }: Props) {
   const { slug } = await params;
   const e = getEspecialidad(slug);
   if (!e) notFound();
+
+  const relatedCasos = (e.relatedCasos ?? [])
+    .map((s) => getCaso(s))
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
   const schema = [
     breadcrumb([
@@ -68,7 +74,7 @@ export default async function EspecialidadPage({ params }: Props) {
         <div className="wrap">
           <article className="prose-med">
             {e.sections.map((s, i) => (
-              <div key={i}>
+              <div key={i} id={s.id}>
                 {s.h && <h2>{s.h}</h2>}
                 {s.p?.map((para, j) => (
                   <p key={j}>{para}</p>
@@ -80,8 +86,36 @@ export default async function EspecialidadPage({ params }: Props) {
                     ))}
                   </ul>
                 )}
+                {s.cta && (
+                  <div className="related-box">
+                    <div>
+                      <div className="s">{s.cta.text}</div>
+                    </div>
+                    <WhatsAppLink
+                      className="btn btn-ink"
+                      location={s.cta.location}
+                      message={s.cta.message}
+                      serviceName={e.title}
+                    >
+                      {s.cta.buttonLabel}
+                    </WhatsAppLink>
+                  </div>
+                )}
               </div>
             ))}
+
+            {relatedCasos.length > 0 && (
+              <div className="related-articles">
+                <h3>Casos clínicos reales</h3>
+                <ul>
+                  {relatedCasos.map((rc) => (
+                    <li key={rc.slug}>
+                      <Link href={`/casos/${rc.slug}`}>{rc.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {e.faqs.length > 0 && (
               <div className="faq" style={{ marginTop: 48 }}>

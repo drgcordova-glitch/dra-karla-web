@@ -7,7 +7,7 @@ import WhatsAppLink from "@/components/WhatsAppLink";
 import Lightbox from "@/components/Lightbox";
 import JsonLd from "@/components/JsonLd";
 import { casos, getCaso } from "@/data/casos";
-import { categoryLabel } from "@/data/blog";
+import { categoryLabel, getArticle } from "@/data/blog";
 import { getEspecialidad } from "@/data/especialidades";
 import { breadcrumb, articleSchema } from "@/lib/schema";
 
@@ -42,6 +42,9 @@ export default async function CasoPage({ params }: Props) {
   const c = getCaso(slug);
   if (!c) notFound();
   const rel = getEspecialidad(c.relatedEspecialidad);
+  const relatedArts = (c.relatedArticles ?? [])
+    .map((s) => getArticle(s))
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
   return (
     <>
@@ -210,6 +213,19 @@ export default async function CasoPage({ params }: Props) {
                   <div className="s">La Dra. Andrade puede ayudarte en {rel.title.toLowerCase()}.</div>
                 </div>
                 <Link className="btn btn-ink" href={`/especialidades/${rel.slug}`}>Ver especialidad</Link>
+              </div>
+            )}
+
+            {relatedArts.length > 0 && (
+              <div className="related-articles">
+                <h3>Artículos relacionados</h3>
+                <ul>
+                  {relatedArts.map((ra) => (
+                    <li key={ra.slug}>
+                      <Link href={`/blog/${ra.slug}`}>{ra.title}</Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 

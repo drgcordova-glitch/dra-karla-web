@@ -33,6 +33,8 @@ export interface ClinicalCase {
   relatedEspecialidad: string;
   /** Pregunta del bloque final que enlaza a la especialidad relacionada; si no se define, usa el texto genérico existente. */
   relatedPrompt?: string;
+  /** Slugs de artículos del blog relacionados, para enlazar el caso con contenido educativo afín. */
+  relatedArticles?: string[];
   lead: string;
   sections: CaseSection[];
   beforeAfter?: {
@@ -222,6 +224,12 @@ export const casos: ClinicalCase[] = [
     readingMin: 3,
     relatedEspecialidad: "tricologia-y-salud-capilar",
     relatedPrompt: "¿Quieres estudiar la causa de tu caída de cabello?",
+    relatedArticles: [
+      "prp-capilar-tratamiento-cientifico-o-moda",
+      "mesoterapia-capilar-que-es-y-que-dice-la-evidencia",
+      "trasplante-capilar-es-la-unica-solucion",
+      "que-tratamiento-capilar-necesito-segun-mi-alopecia"
+    ],
     lead:
       "Paciente con disminución progresiva de la densidad capilar. Después de una valoración dermatológica se indicó un tratamiento combinado y personalizado con plasma rico en plaquetas, mesoterapia capilar y tratamiento oral. A los 3 meses se observa una evolución favorable, con mejor cobertura y densidad capilar.",
     sections: [

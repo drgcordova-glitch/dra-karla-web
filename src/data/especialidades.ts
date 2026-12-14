@@ -1,4 +1,12 @@
-export interface EspSection { h?: string; p?: string[]; list?: string[]; }
+export interface EspSection {
+  h?: string;
+  p?: string[];
+  list?: string[];
+  /** Ancla para enlazar directamente a esta sección (p. ej. desde campañas publicitarias): #id */
+  id?: string;
+  /** Llamado a la acción propio de la sección, con su propio mensaje de WhatsApp. */
+  cta?: { text: string; buttonLabel: string; message: string; location: string };
+}
 export interface EspFaq { q: string; a: string; }
 export interface Especialidad {
   slug: string;
@@ -11,6 +19,8 @@ export interface Especialidad {
   seoDescription?: string;
   sections: EspSection[];
   faqs: EspFaq[];
+  /** Slugs de casos clínicos reales relacionados, para enlazar evidencia visual de resultados. */
+  relatedCasos?: string[];
 }
 
 export const especialidades: Especialidad[] = [
@@ -169,22 +179,23 @@ export const especialidades: Especialidad[] = [
     num: "04",
     tier: "nucleo",
     title: "Tricología y salud capilar",
-    seoTitle: "Tricóloga en Machala · Caída del cabello y trasplante capilar",
+    seoTitle: "Tricóloga en Machala · Caída del cabello, PRP y trasplante capilar",
     seoDescription:
-      "Estudio y tratamiento de la caída del cabello y las alopecias en Machala, El Oro: tricoscopía, tratamiento médico y trasplante capilar FUE con la Dra. Karla Andrade.",
+      "Diagnóstico y tratamiento integral de la caída del cabello en Machala, El Oro: tricoscopía, mesoterapia, PRP capilar y trasplante capilar FUE con la Dra. Karla Andrade.",
     cardText:
-      "Caída del cabello y alopecias estudiadas a fondo, con tricoscopía y opciones que incluyen el trasplante capilar.",
+      "Caída del cabello y alopecias estudiadas a fondo, con tricoscopía y opciones que incluyen mesoterapia, PRP y trasplante capilar.",
     lead:
-      "La caída del cabello tiene muchas causas, y tratarla bien empieza por identificar la correcta. La tricología es la rama de la dermatología dedicada al cabello y el cuero cabelludo.",
+      "La caída del cabello tiene muchas causas, y tratarla bien empieza por identificar la correcta. La tricología es la rama de la dermatología dedicada al cabello y el cuero cabelludo, desde el diagnóstico hasta la recuperación de densidad capilar y, cuando corresponde, el trasplante.",
     sections: [
       {
+        h: "Diagnóstico: por qué empieza con tricoscopía",
         p: [
-          "No toda caída es la misma: la alopecia androgenética, el efluvio telógeno, la alopecia areata o las alopecias cicatriciales se ven parecidas para quien las sufre, pero requieren enfoques distintos. Por eso el estudio con tricoscopía —la dermatoscopía aplicada al cuero cabelludo— es clave.",
+          "No toda caída es la misma: la alopecia androgenética, el efluvio telógeno, la alopecia areata o las alopecias cicatriciales se ven parecidas para quien las sufre, pero requieren enfoques distintos. Por eso el estudio con tricoscopía —la dermatoscopía aplicada al cuero cabelludo— es clave: permite ver de cerca el folículo y el patrón de la caída antes de indicar cualquier tratamiento.",
           "A partir del diagnóstico se define un plan, que puede incluir tratamientos médicos, procedimientos en consultorio y, en casos seleccionados, el trasplante capilar."
         ]
       },
       {
-        h: "Qué se estudia y se trata",
+        h: "Alopecia masculina y femenina: qué se estudia y se trata",
         list: [
           "Caída difusa reciente (efluvio telógeno)",
           "Alopecia androgenética en hombres y mujeres",
@@ -194,10 +205,38 @@ export const especialidades: Especialidad[] = [
         ]
       },
       {
-        h: "Trasplante capilar",
+        h: "Tratamientos médicos supervisados",
         p: [
-          "En los casos que lo indican, la Dra. Andrade realiza trasplante capilar con técnica FUE. Cuenta con un máster en trasplante capilar y una diplomatura en tricología. La indicación siempre parte de un diagnóstico correcto: el trasplante resuelve algunos tipos de alopecia, pero no todos."
+          "Según el diagnóstico, el plan puede incluir distintas herramientas, siempre bajo indicación y seguimiento médico:"
+        ],
+        list: [
+          "Minoxidil, tópico u oral, que estimula el folículo y puede prolongar su fase de crecimiento",
+          "Finasterida y dutasterida, que actúan sobre la vía hormonal de la DHT en la alopecia androgenética",
+          "Mesoterapia capilar, como apoyo dentro de un plan de tratamiento, en los casos donde la evaluación la considera útil",
+          "Plasma rico en plaquetas (PRP), también como apoyo dentro de un plan más amplio"
         ]
+      },
+      {
+        h: "Recuperación de densidad capilar",
+        p: [
+          "Cuando el diagnóstico lo justifica, estas herramientas se combinan en un plan de seguimiento pensado para mejorar la densidad y cobertura del cabello existente, con controles periódicos para ajustar el tratamiento según la evolución de cada paciente."
+        ]
+      },
+      {
+        h: "Trasplante capilar",
+        id: "trasplante-capilar",
+        p: [
+          "En los casos que lo indican, la Dra. Andrade realiza el trasplante capilar con técnica FUE junto con su equipo, en el mismo consultorio donde atiende sus consultas dermatológicas. Cuenta con un máster en trasplante capilar y una diplomatura en tricología.",
+          "La indicación siempre parte de un diagnóstico correcto: el trasplante capilar está pensado para la alopecia androgenética y tiene sentido cuando la pérdida de densidad ya es significativa, los tratamientos médicos no bastan para el objetivo del paciente, o se busca restaurar una zona que perdió folículos de forma permanente. Consiste en redistribuir folículos de una zona donante —genéticamente menos sensible a la caída— hacia las zonas con menos densidad.",
+          "Antes de indicarlo, la valoración incluye evaluar con detalle la zona donante, no solo la zona a cubrir: no toda persona con alopecia androgenética tiene suficiente cabello estable para trasladar. El trasplante traslada folículos existentes, pero no detiene la alopecia en el resto del cuero cabelludo, por lo que en muchos casos se recomienda mantener tratamiento médico antes y después del procedimiento, con seguimiento médico postoperatorio.",
+          "El trasplante capilar puede dar resultados muy naturales cuando se indica en el caso correcto, pero tiene límites: depende de la cantidad de folículos disponibles en la zona donante, no da una densidad idéntica a la previa a la alopecia, y el resultado final tarda varios meses en verse, porque el cabello trasplantado sigue su propio ciclo de crecimiento."
+        ],
+        cta: {
+          text: "Si estás evaluando un trasplante capilar, el primer paso es una valoración con tricoscopía para confirmar si eres candidato y revisar tu zona donante.",
+          buttonLabel: "Solicitar valoración para trasplante capilar",
+          message: "Hola%2C%20quisiera%20solicitar%20una%20valoraci%C3%B3n%20para%20trasplante%20capilar%20con%20la%20Dra.%20Karla%20Andrade",
+          location: "especialidad_trasplante_capilar"
+        }
       }
     ],
     faqs: [
@@ -208,8 +247,21 @@ export const especialidades: Especialidad[] = [
       {
         q: "¿Todos los casos necesitan trasplante?",
         a: "No. Muchos tipos de caída responden a tratamiento médico. El trasplante se reserva para casos específicos y siempre después de un diagnóstico preciso."
+      },
+      {
+        q: "¿Cómo sé si soy candidato a un trasplante capilar?",
+        a: "Eso lo define una valoración con tricoscopía, que permite ver el grado de miniaturización en la zona a tratar y en la posible zona donante. No se puede saber por una foto ni por internet."
+      },
+      {
+        q: "¿Dónde se realiza el trasplante capilar?",
+        a: "En el mismo consultorio donde la Dra. Andrade atiende sus consultas dermatológicas, junto con su equipo."
+      },
+      {
+        q: "¿El PRP o la mesoterapia capilar reemplazan al trasplante?",
+        a: "No. Son herramientas distintas, con objetivos distintos: buscan mejorar la salud del folículo existente, mientras que el trasplante redistribuye folículos. Cuál se indica, y si se combinan, depende del diagnóstico de cada caso."
       }
-    ]
+    ],
+    relatedCasos: ["recuperacion-densidad-capilar"]
   },
   {
     slug: "medicina-estetica",

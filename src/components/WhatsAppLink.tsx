@@ -1,7 +1,7 @@
 "use client";
 import { AnchorHTMLAttributes, ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { waLink } from "@/data/site";
+import { site, waLink } from "@/data/site";
 
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   location: string;
@@ -13,6 +13,8 @@ type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   /** Nombre del evento de conversión. "click_agendar_consulta" para los botones que dicen
    * exactamente eso (header, hero); el resto de enlaces de WhatsApp usa el valor por defecto. */
   eventName?: "click_whatsapp" | "click_agendar_consulta";
+  /** Mensaje prellenado específico (ya URL-encoded), para CTAs diferenciados por tema. Si no se define, usa el mensaje genérico del sitio. */
+  message?: string;
 };
 
 // Envuelve todo enlace a WhatsApp: mismo destino/atributos de seguridad en
@@ -25,18 +27,20 @@ export default function WhatsAppLink({
   label,
   serviceName,
   eventName = "click_whatsapp",
+  message,
   ...rest
 }: Props) {
+  const href = message ? `https://wa.me/${site.whatsapp}?text=${message}` : waLink;
   return (
     <a
-      href={waLink}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       onClick={(e) => {
         const buttonText = label ?? (typeof children === "string" ? children : location);
         const eventParams = {
           location,
-          link_url: waLink,
+          link_url: href,
           button_text: buttonText,
           contact_method: "whatsapp" as const,
           ...(serviceName ? { service_name: serviceName } : {})
