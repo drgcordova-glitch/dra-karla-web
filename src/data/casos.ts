@@ -35,6 +35,8 @@ export interface ClinicalCase {
   relatedPrompt?: string;
   /** Slugs de artículos del blog relacionados, para enlazar el caso con contenido educativo afín. */
   relatedArticles?: string[];
+  /** Slugs de otros casos clínicos relacionados, para navegar entre casos afines. */
+  relatedCasos?: string[];
   lead: string;
   sections: CaseSection[];
   beforeAfter?: {
@@ -61,6 +63,7 @@ export const casos: ClinicalCase[] = [
     dateModified: "2026-08-03",
     readingMin: 5,
     relatedEspecialidad: "tricologia-y-salud-capilar",
+    relatedCasos: ["recuperacion-densidad-capilar", "alopecia-areata-parches-recuperacion-en-dos-meses"],
     lead:
       "Una paciente de 50 años llegó a la consulta tras más de 20 años conviviendo con una enfermedad del cuero cabelludo que nunca cedía: pus, costras, mal olor y pérdida de cabello que no volvía a crecer. Este es el recorrido diagnóstico y el tratamiento que logró frenarla.",
     sections: [
@@ -230,6 +233,7 @@ export const casos: ClinicalCase[] = [
       "trasplante-capilar-es-la-unica-solucion",
       "que-tratamiento-capilar-necesito-segun-mi-alopecia"
     ],
+    relatedCasos: ["alopecia-androgenetica-prp-mesoterapia-tratamiento-oral", "trasplante-capilar-evolucion-a-5-anos"],
     lead:
       "Paciente con disminución progresiva de la densidad capilar. Después de una valoración dermatológica se indicó un tratamiento combinado y personalizado con plasma rico en plaquetas, mesoterapia capilar y tratamiento oral. A los 3 meses se observa una evolución favorable, con mejor cobertura y densidad capilar.",
     sections: [
@@ -454,6 +458,7 @@ export const casos: ClinicalCase[] = [
     readingMin: 4,
     relatedEspecialidad: "tricologia-y-salud-capilar",
     relatedPrompt: "¿Notas parches de calvicie o caída repentina del cabello?",
+    relatedCasos: ["caida-de-cabello-en-paciente-joven-evolucion", "foliculitis-decalvans-cuero-cabelludo"],
     lead:
       "Un hombre de 28 años consultó al notar varios parches redondeados de caída de cabello en la zona posterior del cuero cabelludo. El diagnóstico fue alopecia areata. Este es el tratamiento indicado y la evolución observada a los dos meses.",
     sections: [
@@ -526,6 +531,7 @@ export const casos: ClinicalCase[] = [
     readingMin: 4,
     relatedEspecialidad: "tricologia-y-salud-capilar",
     relatedPrompt: "¿Notas menos densidad o entradas que avanzan?",
+    relatedCasos: ["alopecia-androgenetica-coronilla-hombre-46-anos", "trasplante-capilar-evolucion-a-5-anos"],
     lead:
       "Un hombre de 24 años consultó por una pérdida progresiva de densidad capilar, con afinamiento notorio en la zona de la coronilla. El diagnóstico fue alopecia androgenética. Este es el tratamiento combinado indicado y la evolución observada en poco más de tres meses.",
     sections: [
@@ -708,6 +714,7 @@ export const casos: ClinicalCase[] = [
     readingMin: 3,
     relatedEspecialidad: "tricologia-y-salud-capilar",
     relatedPrompt: "¿Notas menos densidad o una zona más despejada en la coronilla?",
+    relatedCasos: ["alopecia-androgenetica-entradas-hombre-44-anos", "trasplante-capilar-evolucion-a-5-anos"],
     lead:
       "Un hombre de 46 años consultó por una zona de menor densidad capilar, bien visible en la coronilla. El diagnóstico fue alopecia androgenética. Este es el tratamiento combinado indicado y la evolución observada a los 3 meses.",
     sections: [
@@ -775,6 +782,7 @@ export const casos: ClinicalCase[] = [
     readingMin: 3,
     relatedEspecialidad: "tricologia-y-salud-capilar",
     relatedPrompt: "¿Notas tu línea media más ancha o el cuero cabelludo más visible?",
+    relatedCasos: ["caida-de-cabello-en-paciente-joven-evolucion", "efluvio-telogeno-agudo-recuperacion-con-prp-y-mesoterapia"],
     lead:
       "Una mujer de 34 años consultó por un ensanchamiento progresivo de la línea media del cabello, con más cuero cabelludo visible en esa zona. Este es el antes y el después, a los 2 meses de un diagnóstico y tratamiento dermatológico adecuados.",
     sections: [
@@ -837,6 +845,7 @@ export const casos: ClinicalCase[] = [
     readingMin: 3,
     relatedEspecialidad: "tricologia-y-salud-capilar",
     relatedPrompt: "¿Notas tus entradas más marcadas o menos densidad al frente?",
+    relatedCasos: ["alopecia-androgenetica-meso-prp-hombre-27-anos", "trasplante-capilar-evolucion-a-5-anos"],
     lead:
       "Un hombre de 44 años consultó por entradas marcadas y menor densidad capilar en la zona frontal. El diagnóstico fue alopecia androgenética. Este es el antes y el después, con un tratamiento dermatológico personalizado.",
     sections: [
@@ -899,6 +908,7 @@ export const casos: ClinicalCase[] = [
     readingMin: 3,
     relatedEspecialidad: "tricologia-y-salud-capilar",
     relatedPrompt: "¿Notas menos densidad y quieres evitar llegar a una cirugía?",
+    relatedCasos: ["alopecia-androgenetica-meso-prp-hombre-27-anos", "alopecia-androgenetica-entradas-hombre-44-anos"],
     lead:
       "Un hombre de 28 años consultó por pérdida de densidad capilar en la zona frontal. El diagnóstico fue alopecia androgenética. A los 4 meses de tratamiento médico dermatológico, sin cirugía ni trasplante, se observa una mejoría visible.",
     sections: [
@@ -962,6 +972,7 @@ export const casos: ClinicalCase[] = [
     readingMin: 3,
     relatedEspecialidad: "tricologia-y-salud-capilar",
     relatedPrompt: "¿Notas menos densidad en la zona frontal?",
+    relatedCasos: ["alopecia-androgenetica-tratamiento-medico-hombre-28-anos", "alopecia-androgenetica-prp-mesoterapia-tratamiento-oral"],
     lead:
       "Un hombre de 27 años consultó por pérdida de densidad capilar en la zona frontal. El diagnóstico fue alopecia androgenética. A los 3 meses de tratamiento con mesoterapia capilar y plasma rico en plaquetas (PRP) se observa una mejoría visible.",
     sections: [
@@ -1143,6 +1154,7 @@ export const casos: ClinicalCase[] = [
     readingMin: 4,
     relatedEspecialidad: "tricologia-y-salud-capilar",
     relatedPrompt: "¿Notas una caída de cabello más intensa de lo habitual, en todo el cuero cabelludo?",
+    relatedCasos: ["recuperacion-densidad-capilar", "caida-de-cabello-en-mujer-linea-media-2-meses"],
     lead:
       "Una paciente consultó por una caída de cabello más intensa de lo habitual, difusa en todo el cuero cabelludo. Los estudios de laboratorio resultaron normales, y el diagnóstico fue efluvio telógeno agudo. A los 3 meses de tratamiento con plasma rico en plaquetas y mesoterapia capilar, sin necesidad de tratamiento oral, se observa una mejoría visible.",
     sections: [
@@ -1213,6 +1225,7 @@ export const casos: ClinicalCase[] = [
     readingMin: 4,
     relatedEspecialidad: "tricologia-y-salud-capilar",
     relatedPrompt: "¿Estás considerando un trasplante capilar?",
+    relatedCasos: ["alopecia-androgenetica-coronilla-hombre-46-anos", "recuperacion-densidad-capilar"],
     lead:
       "Un hombre de 36 años, con alopecia androgenética en la zona frontal, se realizó un trasplante capilar en 2021. Este es su seguimiento a 5 años, con tratamiento médico oral continuo durante 4 años para mantener y fortalecer el resultado a largo plazo.",
     sections: [
@@ -1285,6 +1298,7 @@ export const casos: ClinicalCase[] = [
     readingMin: 3,
     relatedEspecialidad: "tricologia-y-salud-capilar",
     relatedPrompt: "¿Notas menos densidad o tu línea media más ancha, sin importar tu edad?",
+    relatedCasos: ["alopecia-areata-parches-recuperacion-en-dos-meses", "caida-de-cabello-en-mujer-linea-media-2-meses"],
     lead:
       "Una paciente joven consultó por caída de cabello y menor densidad en la línea media. Con un diagnóstico y un tratamiento dermatológico adecuados, se observa una evolución favorable.",
     sections: [

@@ -45,6 +45,9 @@ export default async function CasoPage({ params }: Props) {
   const relatedArts = (c.relatedArticles ?? [])
     .map((s) => getArticle(s))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const relatedCasos = (c.relatedCasos ?? [])
+    .map((s) => getCaso(s))
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
   return (
     <>
@@ -213,6 +216,19 @@ export default async function CasoPage({ params }: Props) {
                   <div className="s">La Dra. Andrade puede ayudarte en {rel.title.toLowerCase()}.</div>
                 </div>
                 <Link className="btn btn-ink" href={`/especialidades/${rel.slug}`}>Ver especialidad</Link>
+              </div>
+            )}
+
+            {relatedCasos.length > 0 && (
+              <div className="related-articles">
+                <h3>Otros casos relacionados</h3>
+                <ul>
+                  {relatedCasos.map((rc) => (
+                    <li key={rc.slug}>
+                      <Link href={`/casos/${rc.slug}`}>{rc.cardTitle ?? rc.title}</Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 

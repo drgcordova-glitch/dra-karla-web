@@ -180,6 +180,51 @@ export default function Home() {
         </div>
       </section>
 
+      {/* TRICOLOGÍA Y RECUPERACIÓN CAPILAR */}
+      <section className="block about" id="capilar-destacado">
+        <div className="wrap about-grid">
+          <Reveal className="about-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="mark" src="/face-lilac.png" alt="" aria-hidden="true" loading="lazy" />
+            <div className="frame">
+              <Image
+                src="/casos/despues-coronilla.jpg"
+                alt="Caso real de recuperación de densidad capilar atendido por la Dra. Karla Andrade"
+                fill
+                sizes="(max-width:900px) 100vw, 40vw"
+                style={{ objectFit: "cover", objectPosition: "top center" }}
+              />
+            </div>
+          </Reveal>
+          <Reveal className="about-body">
+            <span className="eyebrow">Tricología y recuperación capilar</span>
+            <h2>Caída del cabello, estudiada y tratada con criterio médico.</h2>
+            <p>
+              Diagnóstico con tricoscopía, tratamientos médicos supervisados, mesoterapia
+              capilar, plasma rico en plaquetas y, en los casos que lo indican, trasplante
+              capilar con técnica FUE. Cada plan parte de identificar la causa real de la
+              caída, no de aplicar lo mismo a todos los casos.
+            </p>
+            <div className="hero-actions">
+              <WhatsAppLink
+                className="btn btn-solid"
+                location="home_capilar_destacado"
+                serviceName="Tricología y salud capilar"
+                message="Hola%2C%20quisiera%20agendar%20una%20valoraci%C3%B3n%20por%20ca%C3%ADda%20del%20cabello%20con%20la%20Dra.%20Karla%20Andrade"
+              >
+                Agendar valoración capilar
+              </WhatsAppLink>
+              <Link className="btn btn-ink" href="/casos/recuperacion-densidad-capilar">
+                Conocer casos clínicos
+              </Link>
+              <Link className="btn btn-ink" href="/especialidades/tricologia-y-salud-capilar#trasplante-capilar">
+                Solicitar valoración para trasplante
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* RESEÑAS */}
       <section className="block reviews">
         <div className="wrap">

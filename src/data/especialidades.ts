@@ -262,7 +262,7 @@ export const especialidades: Especialidad[] = [
         a: "No. Son herramientas distintas, con objetivos distintos: buscan mejorar la salud del folículo existente, mientras que el trasplante redistribuye folículos. Cuál se indica, y si se combinan, depende del diagnóstico de cada caso."
       }
     ],
-    relatedCasos: ["recuperacion-densidad-capilar"]
+    relatedCasos: ["recuperacion-densidad-capilar", "trasplante-capilar-evolucion-a-5-anos"]
   },
   {
     slug: "medicina-estetica",
