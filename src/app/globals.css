@@ -206,6 +206,8 @@ section.block{padding:110px 0}
   .prob{border-right:0}
   .esp-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr;gap:32px}
+  .contact-info .row{margin-bottom:16px}
+  .cita-aviso{margin-top:18px}
   .foot-grid{grid-template-columns:1fr;gap:32px}
   .foot-bottom{flex-direction:column;gap:10px;text-align:center}
   .wa{width:auto;height:auto;right:16px;bottom:16px;padding:13px 20px 13px 16px;border-radius:30px}

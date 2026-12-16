@@ -36,6 +36,11 @@ export default function Contacto() {
           </div>
           <h1>Agenda tu consulta</h1>
           <p>La atención es únicamente con cita previa. La forma más rápida de reservar es por WhatsApp: te respondemos y coordinamos tu turno.</p>
+          <div className="hero-actions" style={{ marginTop: 24 }}>
+            <WhatsAppLink className="btn btn-solid" location="contacto_pagehead">
+              Agendar por WhatsApp
+            </WhatsAppLink>
+          </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="mark" src="/face-lilac.png" alt="" aria-hidden="true" loading="lazy" />
@@ -81,13 +86,20 @@ export default function Contacto() {
               <div className="k">Horarios</div>
               <div className="v">{site.hours}</div>
             </div>
+            <div className="row">
+              <div className="k">Modalidades de atención</div>
+              <div className="v">Consulta presencial en el consultorio · Consulta por videollamada</div>
+            </div>
             <div className="cita-aviso">
               Atención exclusivamente con cita previa. No se atiende por orden de llegada.
             </div>
-            <div style={{ marginTop: 20 }}>
+            <div className="hero-actions" style={{ marginTop: 20 }}>
               <WhatsAppLink className="btn btn-solid" location="contacto_boton">
                 Agendar por WhatsApp
               </WhatsAppLink>
+              <MapsLink className="btn btn-ink" location="contacto_como_llegar">
+                Cómo llegar
+              </MapsLink>
             </div>
           </div>
           <div>
