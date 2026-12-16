@@ -1,11 +1,14 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import CtaSection from "@/components/CtaSection";
 import WhatsAppLink from "@/components/WhatsAppLink";
+import TrackedDetails from "@/components/TrackedDetails";
 import JsonLd from "@/components/JsonLd";
 import { especialidades, getEspecialidad } from "@/data/especialidades";
-import { getCaso } from "@/data/casos";
+import { getCaso, getCasoThumb } from "@/data/casos";
+import { getArticle } from "@/data/blog";
 import { breadcrumb, medicalWebPage, faqPage } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -37,6 +40,9 @@ export default async function EspecialidadPage({ params }: Props) {
 
   const relatedCasos = (e.relatedCasos ?? [])
     .map((s) => getCaso(s))
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const relatedArts = (e.relatedArticles ?? [])
+    .map((s) => getArticle(s))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
   const schema = [
@@ -105,12 +111,35 @@ export default async function EspecialidadPage({ params }: Props) {
             ))}
 
             {relatedCasos.length > 0 && (
-              <div className="related-articles">
+              <div style={{ marginTop: 48 }}>
                 <h3>Casos clínicos reales</h3>
+                <div className="caso-mini-grid" style={{ marginTop: 16 }}>
+                  {relatedCasos.map((rc) => {
+                    const thumb = getCasoThumb(rc);
+                    return (
+                      <Link key={rc.slug} className="caso-mini-card" href={`/casos/${rc.slug}`}>
+                        {thumb && (
+                          <div className="thumb">
+                            <Image src={thumb.src} alt={thumb.alt} fill sizes="(max-width:640px) 100vw, 33vw" style={{ objectFit: "cover" }} />
+                          </div>
+                        )}
+                        <div className="body">
+                          <h3>{rc.cardTitle ?? rc.title}</h3>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {relatedArts.length > 0 && (
+              <div className="related-articles">
+                <h3>Tratamientos y artículos relacionados</h3>
                 <ul>
-                  {relatedCasos.map((rc) => (
-                    <li key={rc.slug}>
-                      <Link href={`/casos/${rc.slug}`}>{rc.title}</Link>
+                  {relatedArts.map((ra) => (
+                    <li key={ra.slug}>
+                      <Link href={`/blog/${ra.slug}`}>{ra.title}</Link>
                     </li>
                   ))}
                 </ul>
@@ -121,11 +150,27 @@ export default async function EspecialidadPage({ params }: Props) {
               <div className="faq" style={{ marginTop: 48 }}>
                 <h2 style={{ marginBottom: 8 }}>Preguntas frecuentes</h2>
                 {e.faqs.map((f, i) => (
-                  <details key={i}>
+                  <TrackedDetails key={i} question={f.q} location={`faq_${e.slug}`} defaultOpen={f.open}>
                     <summary>{f.q}</summary>
                     <p>{f.a}</p>
-                  </details>
+                  </TrackedDetails>
                 ))}
+              </div>
+            )}
+
+            {e.faqCta && (
+              <div className="related-box">
+                <div>
+                  <div className="s">{e.faqCta.text}</div>
+                </div>
+                <WhatsAppLink
+                  className="btn btn-ink"
+                  location={e.faqCta.location}
+                  message={e.faqCta.message}
+                  serviceName={e.title}
+                >
+                  {e.faqCta.buttonLabel}
+                </WhatsAppLink>
               </div>
             )}
 

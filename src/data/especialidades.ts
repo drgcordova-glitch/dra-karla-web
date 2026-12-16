@@ -7,7 +7,12 @@ export interface EspSection {
   /** Llamado a la acción propio de la sección, con su propio mensaje de WhatsApp. */
   cta?: { text: string; buttonLabel: string; message: string; location: string };
 }
-export interface EspFaq { q: string; a: string; }
+export interface EspFaq {
+  q: string;
+  a: string;
+  /** Si es true, la pregunta aparece ya desplegada (usar solo con datos reales de interacción que lo justifiquen). */
+  open?: boolean;
+}
 export interface Especialidad {
   slug: string;
   num: string;
@@ -21,6 +26,10 @@ export interface Especialidad {
   faqs: EspFaq[];
   /** Slugs de casos clínicos reales relacionados, para enlazar evidencia visual de resultados. */
   relatedCasos?: string[];
+  /** Slugs de artículos del blog relacionados, para enlazar tratamientos disponibles con más detalle. */
+  relatedArticles?: string[];
+  /** CTA contextual que aparece después del bloque de preguntas frecuentes. */
+  faqCta?: { text: string; buttonLabel: string; message: string; location: string };
 }
 
 export const especialidades: Especialidad[] = [
@@ -95,6 +104,12 @@ export const especialidades: Especialidad[] = [
         ]
       },
       {
+        h: "Formación específica",
+        p: [
+          "La Dra. Andrade realizó el Curso Anual Superior de Dermatología Pediátrica en el Hospital de Niños Ricardo Gutiérrez y una Diplomatura en Dermatología Quirúrgica Infantil en la Universidad de Buenos Aires (Hospital Elizalde), y es miembro de la sociedad de dermatología pediátrica."
+        ]
+      },
+      {
         h: "Consultas frecuentes en niños",
         list: [
           "Dermatitis atópica y piel seca",
@@ -104,18 +119,13 @@ export const especialidades: Especialidad[] = [
           "Infecciones de la piel frecuentes en la infancia",
           "Acné del adolescente"
         ]
-      },
-      {
-        h: "Formación específica",
-        p: [
-          "La Dra. Andrade realizó el Curso Anual Superior de Dermatología Pediátrica en el Hospital de Niños Ricardo Gutiérrez y una Diplomatura en Dermatología Quirúrgica Infantil en la Universidad de Buenos Aires (Hospital Elizalde), y es miembro de la sociedad de dermatología pediátrica."
-        ]
       }
     ],
     faqs: [
       {
         q: "¿La Dra. Andrade es dermatóloga pediatra?",
-        a: "Es médica especialista en Dermatología (Universidad de Buenos Aires), con formación de posgrado específica en dermatología pediátrica e infantil: el Curso Anual Superior de Dermatología Pediátrica (Hospital de Niños Ricardo Gutiérrez) y una Diplomatura en Dermatología Quirúrgica Infantil (UBA, Hospital Elizalde). Atiende con regularidad a bebés, niños y adolescentes."
+        a: "Es médica especialista en Dermatología (Universidad de Buenos Aires), con formación de posgrado específica en dermatología pediátrica e infantil: el Curso Anual Superior de Dermatología Pediátrica (Hospital de Niños Ricardo Gutiérrez) y una Diplomatura en Dermatología Quirúrgica Infantil (UBA, Hospital Elizalde). Atiende con regularidad a bebés, niños y adolescentes.",
+        open: true
       },
       {
         q: "¿Desde qué edad se puede consultar?",
@@ -125,7 +135,19 @@ export const especialidades: Especialidad[] = [
         q: "La dermatitis atópica de mi hijo vuelve siempre, ¿tiene solución?",
         a: "La dermatitis atópica es crónica y tiende a brotes, pero se controla muy bien con un plan de cuidado de la piel y tratamiento de los brotes. La mayoría de los niños mejora mucho con el manejo adecuado."
       }
-    ]
+    ],
+    relatedCasos: ["hemangioma-infantil-en-el-antebrazo-evolucion", "hemangioma-infantil-evolucion-con-tratamiento"],
+    relatedArticles: [
+      "dermatitis-atopica-piel-sensible",
+      "molusco-contagioso-en-ninos",
+      "tina-capitis-en-ninos-hongo-en-el-cuero-cabelludo"
+    ],
+    faqCta: {
+      text: "¿Tienes dudas sobre una condición de la piel de tu hijo?",
+      buttonLabel: "Agendar consulta dermatológica infantil",
+      message: "Hola%2C%20quisiera%20agendar%20una%20consulta%20dermatol%C3%B3gica%20infantil%20con%20la%20Dra.%20Karla%20Andrade",
+      location: "pediatria_faq_cta"
+    }
   },
   {
     slug: "cancer-de-piel-y-dermatoscopia",
@@ -243,11 +265,13 @@ export const especialidades: Especialidad[] = [
     faqs: [
       {
         q: "Se me cae mucho el cabello, ¿es normal?",
-        a: "Perder alrededor de 100 cabellos al día es normal. Si notas más caída de lo habitual, zonas menos pobladas o cambios en el cuero cabelludo, vale la pena estudiarlo para encontrar la causa."
+        a: "Perder alrededor de 100 cabellos al día es normal. Si notas más caída de lo habitual, zonas menos pobladas o cambios en el cuero cabelludo, vale la pena estudiarlo para encontrar la causa.",
+        open: true
       },
       {
         q: "¿Todos los casos necesitan trasplante?",
-        a: "No. Muchos tipos de caída responden a tratamiento médico. El trasplante se reserva para casos específicos y siempre después de un diagnóstico preciso."
+        a: "No. Muchos tipos de caída responden a tratamiento médico. El trasplante se reserva para casos específicos y siempre después de un diagnóstico preciso.",
+        open: true
       },
       {
         q: "¿Cómo sé si soy candidato a un trasplante capilar?",
@@ -262,7 +286,18 @@ export const especialidades: Especialidad[] = [
         a: "No. Son herramientas distintas, con objetivos distintos: buscan mejorar la salud del folículo existente, mientras que el trasplante redistribuye folículos. Cuál se indica, y si se combinan, depende del diagnóstico de cada caso."
       }
     ],
-    relatedCasos: ["recuperacion-densidad-capilar", "trasplante-capilar-evolucion-a-5-anos"]
+    relatedCasos: ["recuperacion-densidad-capilar", "trasplante-capilar-evolucion-a-5-anos"],
+    relatedArticles: [
+      "prp-capilar-tratamiento-cientifico-o-moda",
+      "mesoterapia-capilar-que-es-y-que-dice-la-evidencia",
+      "que-tratamiento-capilar-necesito-segun-mi-alopecia"
+    ],
+    faqCta: {
+      text: "¿Quieres una valoración para saber qué opción es la indicada en tu caso?",
+      buttonLabel: "Agendar valoración capilar",
+      message: "Hola%2C%20quisiera%20agendar%20una%20valoraci%C3%B3n%20por%20ca%C3%ADda%20del%20cabello%20con%20la%20Dra.%20Karla%20Andrade",
+      location: "tricologia_faq_cta"
+    }
   },
   {
     slug: "medicina-estetica",

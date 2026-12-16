@@ -153,7 +153,8 @@ export const casos: ClinicalCase[] = [
       "La cicatriz es irreversible: el diagnóstico precoz es la única forma real de prevenir la pérdida definitiva de cabello."
     ],
     consentNote:
-      "Caso publicado con el consentimiento informado de la paciente. Las imágenes muestran únicamente el cuero cabelludo, sin rasgos que permitan identificarla. La información clínica es educativa y no sustituye una consulta médica ni debe usarse para automedicarse."
+      "Caso publicado con el consentimiento informado de la paciente. Las imágenes muestran únicamente el cuero cabelludo, sin rasgos que permitan identificarla. La información clínica es educativa y no sustituye una consulta médica ni debe usarse para automedicarse.",
+    ctaLabel: "Agenda tu valoración"
   },
   {
     slug: "resultado-natural-toxina-botulinica-hombre",
@@ -355,7 +356,8 @@ export const casos: ClinicalCase[] = [
       "Cuanto antes se empieza a tratar un queloide, más manejable suele ser."
     ],
     consentNote:
-      "Caso publicado con el consentimiento informado y expreso de la paciente para el uso médico y publicitario de estas imágenes. Las fotografías muestran únicamente la zona del hombro, sin rasgos que permitan identificarla. El tratamiento sigue en curso: los resultados pueden variar en cada paciente y no sustituyen una consulta médica."
+      "Caso publicado con el consentimiento informado y expreso de la paciente para el uso médico y publicitario de estas imágenes. Las fotografías muestran únicamente la zona del hombro, sin rasgos que permitan identificarla. El tratamiento sigue en curso: los resultados pueden variar en cada paciente y no sustituyen una consulta médica.",
+    ctaLabel: "Agenda tu valoración"
   },
   {
     slug: "carcinoma-basocelular-frontal-cirugia-conjunta",
@@ -628,7 +630,8 @@ export const casos: ClinicalCase[] = [
       "Cuanto antes se trata el acné, menor es el riesgo de que deje cicatrices o manchas."
     ],
     consentNote:
-      "Caso publicado con el consentimiento informado del padre, madre o representante legal del paciente, menor de edad, para el uso médico y publicitario de estas imágenes. Los resultados pueden variar en cada paciente y no sustituyen una consulta médica."
+      "Caso publicado con el consentimiento informado del padre, madre o representante legal del paciente, menor de edad, para el uso médico y publicitario de estas imágenes. Los resultados pueden variar en cada paciente y no sustituyen una consulta médica.",
+    ctaLabel: "Agenda tu valoración"
   },
   {
     slug: "pilomatricoma-cirugia-dermatologica",
@@ -1519,3 +1522,13 @@ export const casos: ClinicalCase[] = [
 ];
 
 export const getCaso = (slug: string) => casos.find((c) => c.slug === slug);
+
+/** Primera foto disponible de un caso (para tarjetas/miniaturas), sin alterar ni recortar la imagen original. */
+export function getCasoThumb(c: ClinicalCase): { src: string; alt: string } | null {
+  for (const s of c.sections) {
+    if (s.compare) return { src: s.compare.despuesSrc, alt: s.compare.despuesAlt };
+    if (s.img) return { src: s.img.src, alt: s.img.alt };
+    if (s.images && s.images[0]) return { src: s.images[0].src, alt: s.images[0].alt };
+  }
+  return null;
+}

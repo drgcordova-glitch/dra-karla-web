@@ -51,7 +51,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacin
 .hero h1 .h1-name{display:block;font-size:18px;font-family:var(--sans);font-weight:600;letter-spacing:.04em;color:var(--lila);margin-bottom:10px}
 .hero p.lead{font-size:19px;font-weight:300;color:rgba(236,230,244,.82);max-width:30em;margin-bottom:38px}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-.hero-photo{position:relative}
+.hero-photo{position:relative;display:block;cursor:pointer}
 .hero-photo .portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--plum) 0%,rgba(42,30,58,.25) 22%,transparent 45%)}
 .hero-mark{position:absolute;right:-40px;bottom:-60px;width:340px;opacity:.10;z-index:1;pointer-events:none}
@@ -189,9 +189,13 @@ section.block{padding:110px 0}
 @media(max-width:900px){
   .nav ul,.nav .cta-wrap .btn{display:none}
   .burger{display:block}
+  section.block{padding:72px 0}
   .hero-grid{grid-template-columns:1fr}
-  .hero-copy{padding:72px 0 40px}
-  .hero-photo{height:420px}
+  .hero-copy{padding:56px 0 32px}
+  .hero-copy .eyebrow{margin-bottom:4px}
+  .hero h1{margin:16px 0 18px}
+  .hero p.lead{margin-bottom:28px}
+  .hero-photo{height:380px;cursor:pointer}
   .hero-photo::after{background:linear-gradient(0deg,var(--plum) 0%,transparent 55%)}
   .hero-mark{display:none}
   .pillars{grid-template-columns:repeat(2,1fr)}
@@ -254,8 +258,20 @@ section.block{padding:110px 0}
 .casos-cat summary .label{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cat-accent,var(--violeta));white-space:nowrap}
 .casos-cat summary .line{flex:1;height:1px;background:rgba(155,127,192,.3)}
 .casos-cat summary .count{font-family:var(--sans);font-size:12px;font-weight:400;color:#8a8098;letter-spacing:.02em;white-space:nowrap}
-.casos-cat summary::after{content:"+";font-family:var(--serif);color:var(--dorado);font-size:24px;font-weight:400;line-height:1;margin-left:4px}
+.casos-cat summary::after{content:"+";font-family:var(--serif);color:var(--plum);font-size:20px;font-weight:600;line-height:1;margin-left:4px;flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--crema);display:flex;align-items:center;justify-content:center}
 .casos-cat[open] summary::after{content:"–"}
+
+/* CASOS DESTACADOS (miniaturas con foto, sin desplegar categorías) */
+.caso-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:48px}
+.caso-mini-card{display:block;background:#fff;border:1px solid rgba(42,30,58,.08);border-radius:6px;overflow:hidden;transition:.2s}
+.caso-mini-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(42,30,58,.1)}
+.caso-mini-card .thumb{position:relative;aspect-ratio:4/3;background:var(--crema)}
+.caso-mini-card .thumb img{width:100%;height:100%;object-fit:cover}
+.caso-mini-card .body{padding:16px 18px}
+.caso-mini-card .cat{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--card-accent,var(--violeta))}
+.caso-mini-card h3{font-size:16px;line-height:1.32;margin:8px 0 0;color:var(--plum)}
+@media(max-width:900px){.caso-mini-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.caso-mini-grid{grid-template-columns:1fr;gap:16px}}
 .art-meta{font-family:var(--sans);font-size:13px;color:rgba(202,180,226,.85);margin-top:18px;letter-spacing:.02em}
 .related-box{margin-top:48px;padding:28px 30px;background:var(--crema);border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .related-box .t{font-family:var(--serif);font-size:19px;color:var(--plum)}

@@ -1,9 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
-import { casos } from "@/data/casos";
+import { casos, getCaso, getCasoThumb } from "@/data/casos";
 import { categoryLabel } from "@/data/blog";
 import { breadcrumb, medicalWebPage } from "@/lib/schema";
+
+// Selección manual de casos representativos para mostrar sin necesidad de
+// desplegar las categorías, priorizando la unidad de recuperación capilar
+// (prioridad comercial actual) junto con el resto de especialidades.
+const FEATURED_SLUGS = [
+  "recuperacion-densidad-capilar",
+  "trasplante-capilar-evolucion-a-5-anos",
+  "carcinoma-basocelular-frontal-cirugia-conjunta",
+  "hemangioma-infantil-en-el-antebrazo-evolucion",
+  "pilomatricoma-cirugia-dermatologica"
+];
 
 export const metadata: Metadata = {
   title: "Casos clínicos",
@@ -39,6 +51,7 @@ function groupByCategory() {
 
 export default function CasosHub() {
   const groups = groupByCategory();
+  const featured = FEATURED_SLUGS.map((s) => getCaso(s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
   return (
     <>
       <JsonLd
@@ -66,7 +79,36 @@ export default function CasosHub() {
         <img className="mark" src="/face-lilac.png" alt="" aria-hidden="true" loading="lazy" />
       </section>
 
-      <section className="block">
+      <section className="block" style={{ paddingBottom: 0 }}>
+        <div className="wrap">
+          <p className="tier-label">Casos destacados</p>
+          <div className="caso-mini-grid">
+            {featured.map((c) => {
+              const thumb = getCasoThumb(c);
+              return (
+                <Link
+                  key={c.slug}
+                  className="caso-mini-card"
+                  href={`/casos/${c.slug}`}
+                  style={{ ["--card-accent" as string]: categoryColor[c.category] ?? "var(--dorado)" }}
+                >
+                  {thumb && (
+                    <div className="thumb">
+                      <Image src={thumb.src} alt={thumb.alt} fill sizes="(max-width:640px) 50vw, 33vw" style={{ objectFit: "cover" }} />
+                    </div>
+                  )}
+                  <div className="body">
+                    <span className="cat">{categoryLabel[c.category] ?? c.category}</span>
+                    <h3>{c.cardTitle ?? c.title}</h3>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="block" style={{ paddingTop: 0 }}>
         <div className="wrap">
           {groups.map(({ category, items }) => (
             <details

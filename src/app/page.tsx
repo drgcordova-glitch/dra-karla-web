@@ -48,7 +48,13 @@ export default function Home() {
                 </TrackedLink>
               </div>
             </Reveal>
-            <div className="hero-photo">
+            <TrackedLink
+              href="/sobre-la-dra"
+              className="hero-photo"
+              eventName="click_foto_hero"
+              eventParams={{ location: "hero_inicio", button_text: "Foto Dra. Karla Andrade" }}
+              aria-label="Conocer la trayectoria de la Dra. Karla Andrade"
+            >
               <Image
                 src="/hero.jpg"
                 alt="Dra. Karla Andrade, dermatóloga"
@@ -59,7 +65,7 @@ export default function Home() {
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="hero-mark" src="/face-lilac.png" alt="" aria-hidden="true" loading="lazy" />
-            </div>
+            </TrackedLink>
           </div>
         </div>
       </section>
